@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Table,
   TableBody,
@@ -10,6 +12,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { mockAlertHistory } from "@/lib/mock-data";
 import { Badge } from "@/components/ui/badge";
 import type { AlertRecord } from "@/lib/types";
+import { useState, useEffect } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const getBadgeVariant = (type: AlertRecord['type']) => {
   switch (type) {
@@ -26,6 +30,11 @@ const getBadgeVariant = (type: AlertRecord['type']) => {
 
 export default function HistoryPage() {
   const sortedHistory = [...mockAlertHistory].sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
     <div className="flex flex-col gap-6">
@@ -56,7 +65,11 @@ export default function HistoryPage() {
                   </TableCell>
                   <TableCell>{alert.value}</TableCell>
                   <TableCell className="text-right">
-                    {alert.timestamp.toLocaleString()}
+                    {isClient ? (
+                      alert.timestamp.toLocaleString()
+                    ) : (
+                      <Skeleton className="h-4 w-32 ml-auto" />
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
