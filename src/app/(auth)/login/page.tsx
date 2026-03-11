@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Baby } from "lucide-react";
+import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +18,15 @@ import { Label } from "@/components/ui/label";
 
 export default function LoginPage() {
   const router = useRouter();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  useEffect(() => {
+    setEmail("parent@example.com");
+    setPassword("password");
+  }, []);
+
 
   const handleLogin = (event: React.FormEvent) => {
     event.preventDefault();
@@ -44,12 +54,19 @@ export default function LoginPage() {
               type="email"
               placeholder="parent@example.com"
               required
-              defaultValue="parent@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" type="password" required defaultValue="password" />
+            <Input 
+              id="password" 
+              type="password" 
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)} 
+            />
           </div>
           <Button type="submit" className="w-full">
             Log In
